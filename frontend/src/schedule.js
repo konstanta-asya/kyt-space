@@ -43,18 +43,24 @@ export function isBookingClosed(date) {
   return new Date() >= deadline
 }
 
-export const BOOKING_TYPES = [
-  { value: 'rehearsal', label: 'Репетиція' },
-  { value: 'podcast', label: 'Подкаст' },
-  { value: 'event', label: 'Захід' },
-]
+// Які типи дозволені — властивість кімнати (room.booking_types) з API; тут лише підписи
+const BOOKING_TYPE_LABELS = {
+  rehearsal: 'Репетиція',
+  rental: 'Оренда',
+  podcast: 'Подкаст',
+  event: 'Захід',
+}
+
+export function bookingTypeLabel(type) {
+  return BOOKING_TYPE_LABELS[type] || type
+}
 
 // Бекенд віддає detail англійською — показуємо свої повідомлення за кодом
 export function bookingErrorMessage(error) {
   const messages = {
     400: 'Запис на цей час уже закрито або час некоректний.',
     401: 'Увійдіть, щоб забронювати.',
-    403: 'Ця кімната доступна лише кутівцям.',
+    403: 'Ця кімната вам недоступна.',
     409: 'Цей час щойно зайняли, заблокували або час на оформлення вийшов. Оберіть інший слот.',
   }
   return messages[error.status] || error.message

@@ -1,21 +1,30 @@
 import { useEffect, useState } from 'react'
 import {
   Alert,
+  Badge,
   Button,
+  Checkbox,
+  Grid,
   Group,
   Modal,
   NumberInput,
+  ScrollArea,
   SegmentedControl,
   Stack,
+  Table,
   Text,
   Textarea,
+  TextInput,
   ThemeIcon,
 } from '@mantine/core'
-import { IconCircleCheck, IconClock } from '@tabler/icons-react'
+import { useMediaQuery } from '@mantine/hooks'
+import { IconCircleCheck, IconClock, IconSearch } from '@tabler/icons-react'
 import { Link } from 'react-router-dom'
 import { cancelBooking, getEquipment, submitBooking } from '../api.js'
-import { BOOKING_TYPES, bookingErrorMessage, formatTime } from '../schedule.js'
+import { bookingErrorMessage, bookingTypeLabel, formatTime } from '../schedule.js'
 import { useApi } from '../useApi.js'
+
+const SEARCH_FROM = 6 // пошук показуємо, коли апаратури більше, ніж влазить без прокрутки
 
 function useSecondsLeft(until) {
   const [now, setNow] = useState(() => Date.now())
@@ -26,27 +35,120 @@ function useSecondsLeft(until) {
   return Math.max(0, Math.floor((new Date(until).getTime() - now) / 1000))
 }
 
+// Таблиця переносної апаратури: чекбокс — беру, кількість — лише для відмічених і лише якщо є з чого обирати
+function EquipmentPicker({ items, selected, onChange }) {
+  const [query, setQuery] = useState('')
+  const shown = items.filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()))
+
+  function toggle(item, checked) {
+    const next = { ...selected }
+    if (checked) next[item.id] = 1
+    else delete next[item.id]
+    onChange(next)
+  }
+
+  return (
+    <Stack gap="xs">
+      <Group justify="space-between">
+        <Text fz="sm" fw={500}>
+          Переносна апаратура
+        </Text>
+        {Object.keys(selected).length > 0 && (
+          <Badge variant="light" color="kut">
+            Обрано: {Object.keys(selected).length}
+          </Badge>
+        )}
+      </Group>
+
+      {items.length > SEARCH_FROM && (
+        <TextInput
+          placeholder="Пошук апаратури"
+          leftSection={<IconSearch size={16} />}
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+        />
+      )}
+
+      <ScrollArea.Autosize mah={320} type="auto">
+        <Table highlightOnHover verticalSpacing={6}>
+          <Table.Tbody>
+            {shown.map((item) => {
+              const checked = item.id in selected
+              return (
+                <Table.Tr key={item.id} bg={checked ? 'var(--mantine-color-kut-light)' : undefined}>
+                  <Table.Td w={36}>
+                    <Checkbox
+                      checked={checked}
+                      onChange={(event) => toggle(item, event.currentTarget.checked)}
+                      aria-label={item.name}
+                    />
+                  </Table.Td>
+                  <Table.Td onClick={() => toggle(item, !checked)} style={{ cursor: 'pointer' }}>
+                    <Text fz="sm">{item.name}</Text>
+                  </Table.Td>
+                  <Table.Td w={110} ta="right">
+                    {item.total_quantity > 1 ? (
+                      checked ? (
+                        <NumberInput
+                          aria-label={item.name + ', кількість'}
+                          size="xs"
+                          min={1}
+                          max={item.total_quantity}
+                          clampBehavior="strict"
+                          allowDecimal={false}
+                          value={selected[item.id]}
+                          onChange={(value) => onChange({ ...selected, [item.id]: Number(value) || 1 })}
+                        />
+                      ) : (
+                        <Text fz="xs" c="dimmed">
+                          до {item.total_quantity} шт.
+                        </Text>
+                      )
+                    ) : (
+                      <Text fz="xs" c="dimmed">
+                        1 шт.
+                      </Text>
+                    )}
+                  </Table.Td>
+                </Table.Tr>
+              )
+            })}
+          </Table.Tbody>
+        </Table>
+        {shown.length === 0 && (
+          <Text fz="sm" c="dimmed" py="sm">
+            Нічого не знайдено.
+          </Text>
+        )}
+      </ScrollArea.Autosize>
+    </Stack>
+  )
+}
+
 // Крок 2 бронювання: слот уже тримається (booking.status = holding), лишилось подати заявку
 export default function BookingModal({ booking, room, onClose }) {
-  const [type, setType] = useState('rehearsal')
+  const isMobile = useMediaQuery('(max-width: 48em)')
+  // Типи — властивість кімнати; перемикач показуємо лише там, де є вибір (звукарська)
+  const types = room.booking_types?.length ? room.booking_types : [booking.type]
+  const [type, setType] = useState(types[0])
   const [comment, setComment] = useState('')
+  const [selected, setSelected] = useState({}) // equipment_id -> кількість
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
   const [submitted, setSubmitted] = useState(false)
-  const [quantities, setQuantities] = useState({}) // equipment_id -> кількість
-  // Бронювати можна лише переносну справну апаратуру; стаціонарна вже є в кімнаті
-  const { data: equipment } = useApi(getEquipment, [])
-  const portable = (equipment || []).filter((item) => item.type === 'portable' && item.status === 'ok')
   const secondsLeft = useSecondsLeft(booking.hold_expires_at)
   const expired = secondsLeft === 0 && !submitted
+
+  const { data: equipment } = useApi(getEquipment, [])
+  // Бронювати можна лише переносну справну апаратуру; стаціонарна вже є в кімнаті
+  const portable = (equipment || []).filter((item) => item.type === 'portable' && item.status === 'ok')
+  const inRoom = (equipment || []).filter((item) => item.room_id === room.id && item.status === 'ok')
 
   async function handleSubmit() {
     setSubmitting(true)
     setError(null)
     try {
-      const items = Object.entries(quantities)
-        .filter(([, quantity]) => quantity > 0)
-        .map(([id, quantity]) => ({ equipment_id: Number(id), quantity }))
+      const items = Object.entries(selected).map(([id, quantity]) => ({ equipment_id: Number(id), quantity }))
       await submitBooking(booking.id, { type, comment: comment.trim() || null, equipment: items })
       setSubmitted(true)
     } catch (err) {
@@ -77,9 +179,9 @@ export default function BookingModal({ booking, room, onClose }) {
     ' – ' +
     formatTime(booking.end_time)
 
-  return (
-    <Modal opened onClose={handleClose} title={submitted ? 'Заявку подано' : 'Заявка на бронювання'} centered>
-      {submitted ? (
+  if (submitted) {
+    return (
+      <Modal opened onClose={onClose} title="Заявку подано" centered>
         <Stack align="center" ta="center" gap="sm">
           <ThemeIcon size={56} radius="xl" color="teal" variant="light">
             <IconCircleCheck size={32} />
@@ -97,81 +199,89 @@ export default function BookingModal({ booking, room, onClose }) {
             <Button onClick={onClose}>Готово</Button>
           </Group>
         </Stack>
-      ) : (
-        <Stack gap="md">
-          <div>
-            <Text fw={700}>{room.name}</Text>
-            <Text c="dimmed" fz="sm">
-              {when}
-            </Text>
-          </div>
+      </Modal>
+    )
+  }
 
-          <Alert
-            variant="light"
-            color={expired ? 'red' : secondsLeft < 60 ? 'yellow' : 'gray'}
-            icon={<IconClock size={18} />}
-          >
-            {expired
-              ? 'Час на оформлення вийшов — слот звільнено. Оберіть його знову.'
-              : `Слот закріплено за вами ще на ${timeLeft}.`}
-          </Alert>
-
-          <SegmentedControl value={type} onChange={setType} data={BOOKING_TYPES} fullWidth color="kut" />
-
-          <Textarea
-            label="Коментар для менеджера"
-            placeholder="Назва гурту, скільки вас, що потрібно"
-            value={comment}
-            onChange={(event) => setComment(event.currentTarget.value)}
-            maxLength={1000}
-            autosize
-            minRows={2}
-          />
-
-          {portable.length > 0 && (
-            <Stack gap={6}>
-              <Text fz="sm" fw={500}>
-                Переносна апаратура
+  return (
+    <Modal
+      opened
+      onClose={handleClose}
+      title="Заявка на бронювання"
+      size={portable.length ? 'xl' : 'md'}
+      fullScreen={isMobile}
+      centered
+    >
+      <Grid gutter="xl">
+        <Grid.Col span={{ base: 12, sm: portable.length ? 6 : 12 }}>
+          <Stack gap="md">
+            <div>
+              <Text fw={700}>{room.name}</Text>
+              <Text c="dimmed" fz="sm">
+                {when}
+                {types.length === 1 && ' · ' + bookingTypeLabel(types[0])}
               </Text>
-              {portable.map((item) => (
-                <Group key={item.id} justify="space-between" wrap="nowrap">
-                  <Text fz="sm">
-                    {item.name}{' '}
-                    <Text span c="dimmed" fz="xs">
-                      (до {item.total_quantity})
-                    </Text>
-                  </Text>
-                  <NumberInput
-                    aria-label={item.name + ', кількість'}
-                    w={90}
-                    min={0}
-                    max={item.total_quantity}
-                    clampBehavior="strict"
-                    allowDecimal={false}
-                    value={quantities[item.id] || 0}
-                    onChange={(value) => setQuantities((current) => ({ ...current, [item.id]: Number(value) || 0 }))}
-                  />
-                </Group>
-              ))}
-            </Stack>
-          )}
+            </div>
 
-          {error && (
-            <Text c="red.4" fz="sm">
-              {error}
-            </Text>
-          )}
+            <Alert
+              variant="light"
+              color={expired ? 'red' : secondsLeft < 60 ? 'yellow' : 'gray'}
+              icon={<IconClock size={18} />}
+            >
+              {expired
+                ? 'Час на оформлення вийшов — слот звільнено. Оберіть його знову.'
+                : `Слот закріплено за вами ще на ${timeLeft}.`}
+            </Alert>
 
-          <Group justify="flex-end" gap="xs">
-            <Button variant="default" onClick={handleClose}>
-              Скасувати
-            </Button>
-            <Button onClick={handleSubmit} loading={submitting} disabled={expired}>
-              Подати заявку
-            </Button>
-          </Group>
-        </Stack>
+            {types.length > 1 && (
+              <SegmentedControl
+                value={type}
+                onChange={setType}
+                data={types.map((value) => ({ value, label: bookingTypeLabel(value) }))}
+                fullWidth
+                color="kut"
+              />
+            )}
+
+            <Textarea
+              label="Коментар для менеджера"
+              placeholder="Назва гурту, скільки вас, що потрібно"
+              value={comment}
+              onChange={(event) => setComment(event.currentTarget.value)}
+              maxLength={1000}
+              autosize
+              minRows={3}
+            />
+
+            {inRoom.length > 0 && (
+              <Text fz="xs" c="dimmed">
+                У кімнаті вже є: {inRoom.map((item) => item.name).join(', ')}
+              </Text>
+            )}
+          </Stack>
+        </Grid.Col>
+
+        {portable.length > 0 && (
+          <Grid.Col span={{ base: 12, sm: 6 }}>
+            <EquipmentPicker items={portable} selected={selected} onChange={setSelected} />
+          </Grid.Col>
+        )}
+      </Grid>
+
+      {error && (
+        <Text c="red.4" fz="sm" mt="md">
+          {error}
+        </Text>
       )}
+
+      <Group justify="flex-end" gap="xs" mt="lg">
+        <Button variant="default" onClick={handleClose}>
+          Скасувати
+        </Button>
+        <Button onClick={handleSubmit} loading={submitting} disabled={expired}>
+          Подати заявку
+        </Button>
+      </Group>
     </Modal>
   )
 }

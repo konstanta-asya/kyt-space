@@ -14,8 +14,8 @@ import {
   Title,
   UnstyledButton,
 } from '@mantine/core'
-import { IconArrowLeft, IconChevronLeft, IconChevronRight, IconLock } from '@tabler/icons-react'
-import { useNavigate } from 'react-router-dom'
+import { IconArrowLeft, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { getSlots, getToken, holdBooking } from '../api.js'
 import {
   bookingErrorMessage,
@@ -40,16 +40,9 @@ function RoomColumn({ room, color, slots, labels, closed, selection, onSlotClick
     <Paper withBorder style={{ overflow: 'hidden', borderTop: `3px solid var(--mantine-color-${color}-6)` }}>
       <Group gap="sm" p="sm" wrap="nowrap" style={{ borderBottom: '1px solid var(--mantine-color-dark-5)' }}>
         <RoomImage room={room} alt="" w={44} h={44} radius="md" iconSize={20} />
-        <Stack gap={2}>
-          <Text fw={700} fz="sm" lh={1.3}>
-            {room.name}
-          </Text>
-          {room.is_members_only && (
-            <Badge size="xs" variant="light" color="gray" leftSection={<IconLock size={10} />}>
-              Лише кутівцям
-            </Badge>
-          )}
-        </Stack>
+        <Text fw={700} fz="sm" lh={1.3}>
+          {room.name}
+        </Text>
       </Group>
 
       <Stack gap={0}>
@@ -114,6 +107,8 @@ function RoomColumn({ room, color, slots, labels, closed, selection, onSlotClick
 
 export default function ScheduleDay({ date, rooms, onBack, onDateChange }) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const loginState = { state: { from: location.pathname + location.search } } // після входу — назад сюди
   const [selection, setSelection] = useState(null) // { roomId, startIndex, endIndex }
   const [reloadKey, setReloadKey] = useState(0)
   const [booking, setBooking] = useState(null) // hold з бекенду, поки відкрита форма заявки
@@ -163,7 +158,7 @@ export default function ScheduleDay({ date, rooms, onBack, onDateChange }) {
   // Тримаємо слот одразу по кліку, щоб за 5 хв оформлення його ніхто не зайняв
   async function handleBook() {
     if (!getToken()) {
-      navigate('/login', { state: { from: '/schedule?date=' + dateParam } })
+      navigate('/login', loginState)
       return
     }
     setHolding(true)
@@ -172,7 +167,7 @@ export default function ScheduleDay({ date, rooms, onBack, onDateChange }) {
       setBooking(await holdBooking(selectedRoom.id, start, end))
     } catch (err) {
       if (err.status === 401) {
-        navigate('/login', { state: { from: '/schedule?date=' + dateParam } })
+        navigate('/login', loginState)
         return
       }
       setHoldError(bookingErrorMessage(err))
@@ -214,7 +209,9 @@ export default function ScheduleDay({ date, rooms, onBack, onDateChange }) {
       <Text c="dimmed" fz="sm" mt={4} mb="lg">
         {closed
           ? 'Запис на цей день закрито — бронювати можна до 20:00 напередодні.'
-          : 'Обери вільний слот — це початок. Потім клікни слот нижче в тій самій кімнаті — це кінець.'}
+          : rooms.length === 1
+            ? 'Обери вільний слот — це початок. Потім клікни слот нижче — це кінець.'
+            : 'Обери вільний слот — це початок. Потім клікни слот нижче в тій самій кімнаті — це кінець.'}
       </Text>
 
       {selection && (
@@ -254,7 +251,7 @@ export default function ScheduleDay({ date, rooms, onBack, onDateChange }) {
           ))}
         </SimpleGrid>
       ) : (
-        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
+        <SimpleGrid cols={rooms.length === 1 ? 1 : { base: 1, sm: 2, lg: 3 }} spacing="md" maw={rooms.length === 1 ? 520 : undefined}>
           {rooms.map((room, index) => (
             <RoomColumn
               key={room.id}

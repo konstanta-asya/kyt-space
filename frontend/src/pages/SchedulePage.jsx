@@ -114,12 +114,22 @@ export default function SchedulePage() {
   const selectedDate = searchParams.get('date') && !isNaN(parsed) ? parsed : null
   const [month, setMonth] = useState(() => startOfMonth(selectedDate || new Date()))
 
+  // ?room=ID — бронювання конкретної кімнати (зі сторінки кімнати): у розкладі лише вона
+  const roomId = Number(searchParams.get('room')) || null
+
   function setSelectedDate(date) {
-    setSearchParams(date ? { date: toDateParam(date) } : {})
+    const params = {}
+    if (roomId) params.room = roomId
+    if (date) params.date = toDateParam(date)
+    setSearchParams(params)
   }
   // помилку ігноруємо: без кімнат календар однаково працює — назви будуть «Кімната N»
   const { data, loading: roomsLoading } = useApi(getRooms, [])
-  const rooms = data || []
+  const allRooms = data || []
+  const rooms = roomId ? allRooms.filter((room) => room.id === roomId) : allRooms
+  const singleRoom = roomId ? rooms[0] : null
+  // кімнати немає або вона недоступна цьому користувачу (API її не віддав)
+  const roomMissing = Boolean(roomId) && !roomsLoading && !singleRoom
 
   const today = new Date()
   const days = getMonthDays(month)
@@ -149,20 +159,44 @@ export default function SchedulePage() {
               <Text c="kut.4" fw={700} tt="uppercase" fz="sm" lts={1}>
                 Бронювання
               </Text>
-              <Title order={1} fz={{ base: 30, md: 36 }} mt={8}>
-                Розклад
+              <Title
+                order={1}
+                fz={singleRoom ? { base: 26, md: 28 } : { base: 30, md: 36 }}
+                mt={8}
+                style={{ overflowWrap: 'anywhere' }}
+              >
+                {singleRoom ? singleRoom.name : 'Розклад'}
               </Title>
               <Text c="dimmed" mt="sm">
-                Обирай зручний час та кімнату для репетиції у твоєму музичному просторі КУТ.
+                {singleRoom
+                  ? 'Обери день, а потім — вільний час у цій кімнаті.'
+                  : 'Обирай зручний час та кімнату для репетиції у твоєму музичному просторі КУТ.'}
               </Text>
             </div>
 
-            <Stack gap="xs">
-              <Text fw={700} fz="sm" tt="uppercase" c="dimmed">
-                Кімнати
-              </Text>
-              <RoomsLegend rooms={rooms} loading={roomsLoading} />
-            </Stack>
+            {roomId ? (
+              <Group gap="xs">
+                {singleRoom && (
+                  <Button component={Link} to={'/rooms/' + roomId} variant="default" size="sm">
+                    Про кімнату
+                  </Button>
+                )}
+                <Button
+                  variant="subtle"
+                  size="sm"
+                  onClick={() => setSearchParams(selectedDate ? { date: toDateParam(selectedDate) } : {})}
+                >
+                  Усі кімнати
+                </Button>
+              </Group>
+            ) : (
+              <Stack gap="xs">
+                <Text fw={700} fz="sm" tt="uppercase" c="dimmed">
+                  Кімнати
+                </Text>
+                <RoomsLegend rooms={rooms} loading={roomsLoading} />
+              </Stack>
+            )}
 
             <Alert
               variant="light"
@@ -183,7 +217,9 @@ export default function SchedulePage() {
 
         <Grid.Col span={{ base: 12, md: 9 }} order={{ base: 1, md: 2 }}>
           <Paper withBorder p={{ base: 'sm', sm: 'xl' }} bg="dark.8">
-            {selectedDate ? (
+            {roomMissing ? (
+              <Text c="dimmed">Кімнату не знайдено.</Text>
+            ) : selectedDate ? (
               <ScheduleDay
                 date={selectedDate}
                 rooms={rooms}

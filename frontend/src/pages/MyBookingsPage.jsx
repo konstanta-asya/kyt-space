@@ -3,7 +3,7 @@ import { Alert, Badge, Button, Container, Group, Modal, Paper, Skeleton, Stack, 
 import { IconCalendarPlus } from '@tabler/icons-react'
 import { Link, Navigate } from 'react-router-dom'
 import { cancelBooking, getEquipment, getMyBookings, getRooms, getToken } from '../api.js'
-import { BOOKING_TYPES, bookingErrorMessage, capitalize, formatTime } from '../schedule.js'
+import { bookingErrorMessage, bookingTypeLabel, capitalize, formatTime } from '../schedule.js'
 import { useApi } from '../useApi.js'
 
 const STATUSES = {
@@ -30,7 +30,7 @@ function formatDay(iso) {
 function BookingCard({ booking, roomName, equipmentName, onCancel }) {
   const status = STATUSES[booking.status] || { label: booking.status, color: 'gray' }
   const canCancel = ACTIVE.includes(booking.status) && new Date(booking.start_time) > new Date()
-  const type = BOOKING_TYPES.find((item) => item.value === booking.type)?.label
+  const type = bookingTypeLabel(booking.type)
 
   return (
     <Paper withBorder p="md" bg="dark.7">
