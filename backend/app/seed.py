@@ -125,7 +125,13 @@ def seed_equipment(db) -> None:
 
 
 def seed_users(db) -> None:
-    missing = [data for data in USERS if not get_user_by_email(db, data["email"])]
+    missing = []
+    for data in USERS:
+        user = get_user_by_email(db, data["email"])
+        if user:
+            user.role = data["role"].value  # роль тестового акаунта захардкоджена — скидаємо, якщо змінили в адмінці
+        else:
+            missing.append(data)
     if not missing:
         return
     # bcrypt повільний, тож хешуємо спільний пароль один раз
