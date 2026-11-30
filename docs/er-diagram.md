@@ -37,6 +37,7 @@ erDiagram
         int id PK
         int room_id FK
         string name
+        string category
         enum type
         enum status
         int total_quantity

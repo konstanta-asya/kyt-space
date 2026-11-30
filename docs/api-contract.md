@@ -183,9 +183,10 @@
   "id": 0,                          // integer, обовʼязкове
   "room_id": "integer|null",        // null для переносного обладнання
   "name": "string",
+  "category": "string|null",        // Мікрофони | Шнури | Стійки | Апаратура | Інструменти | Аксесуари
   "type": "string",                 // значення: stationary | portable
   "status": "string",               // значення: ok | repair | written_off
-  "total_quantity": "integer|null"  // null для стаціонарного
+  "total_quantity": "integer|null"  // скільки одиниць; для переносного — ліміт на один і той самий час
 }
 ```
 
