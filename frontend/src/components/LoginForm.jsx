@@ -4,11 +4,12 @@ import { IconAlertCircle, IconAt, IconCircleCheck, IconLock, IconLogin2 } from '
 import { useLocation, useNavigate } from 'react-router-dom'
 import { clearToken, getCurrentUser, loginUser, setToken } from '../api.js'
 
-export default function LoginForm({ onLogin, initialEmail = '' }) {
+export default function LoginForm({ onLogin, initialEmail = '', redirectTo }) {
   const justRegistered = Boolean(initialEmail)
   const navigate = useNavigate()
   // напр. з розкладу: після входу повертаємо туди, звідки прийшли
-  const from = useLocation().state?.from || '/'
+  const location = useLocation()
+  const from = redirectTo || location.state?.from || '/'
   const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
