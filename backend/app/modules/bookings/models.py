@@ -73,7 +73,8 @@ class BookingEquipment(Base):
     __tablename__ = "booking_equipment"
 
     booking_id = Column(Integer, ForeignKey("bookings.id", ondelete="CASCADE"), primary_key=True)
-    equipment_id = Column(Integer, ForeignKey("equipment.id"), primary_key=True)
+    # CASCADE: видалена (списана) апаратура зникає й з історії бронювань
+    equipment_id = Column(Integer, ForeignKey("equipment.id", ondelete="CASCADE"), primary_key=True)
     quantity = Column(Integer, nullable=False)
 
     __table_args__ = (CheckConstraint("quantity > 0", name="booking_equipment_quantity_positive"),)

@@ -39,7 +39,6 @@ const EQUIPMENT_TYPES = [
 const EQUIPMENT_STATUSES = [
   { value: 'ok', label: 'Справна', color: 'teal' },
   { value: 'repair', label: 'В ремонті', color: 'yellow' },
-  { value: 'written_off', label: 'Списана', color: 'gray' },
 ]
 const labelOf = (list, value) => list.find((item) => item.value === value)?.label || value
 
@@ -191,7 +190,7 @@ function useCrud(kind, fetcher) {
       await deleteAdminItem(kind, item.id)
       reload()
     } catch (err) {
-      setError(err.status === 409 ? 'Не можна видалити: на запис посилаються бронювання чи інші дані.' : err.message)
+      setError(err.status === 409 ? 'Не можна видалити: є активні бронювання з цим записом.' : err.message)
     }
   }
 
@@ -393,7 +392,7 @@ function Equipment() {
               {list.map((eq) => {
                 const status = EQUIPMENT_STATUSES.find((s) => s.value === eq.status)
                 return (
-                  <Table.Tr key={eq.id} opacity={eq.status === 'written_off' ? 0.5 : 1}>
+                  <Table.Tr key={eq.id}>
                     <Table.Td>
                       {eq.name}
                       {eq.category && (

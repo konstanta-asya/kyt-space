@@ -4,10 +4,10 @@
 
 - `GET /admin/users`, `PATCH /admin/users/{id}` `{role}` — видача ролей (`client` … `manager`).
 - `POST /admin/rooms`, `PUT|DELETE /admin/rooms/{id}` — кімнати (список — `GET /rooms`).
-- `GET|POST /admin/equipment`, `PUT|DELETE /admin/equipment/{id}` — апаратура, включно зі списаною.
+- `GET|POST /admin/equipment`, `PUT|DELETE /admin/equipment/{id}` — апаратура. Списання = видалення.
 
-Видалення, на яке посилаються бронювання/апаратура/блокування, дає 409 — апаратуру краще
-переводити в `written_off`.
+Кімнату, на яку посилаються бронювання/апаратура/блокування, видалити не можна (409).
+Апаратуру — не можна, лише поки вона в активних бронюваннях; з минулих бронювань вона зникає (`ON DELETE CASCADE`).
 
 ## Суперадмін
 Роль `superadmin` через API не видається й не забирається — лише напряму в БД:

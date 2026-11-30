@@ -4,11 +4,14 @@
 (див. README.md модуля), тож суперадмін не може випадково позбутися доступу чи роздати його.
 """
 
+from datetime import UTC, datetime
+
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.modules.admin.schemas import EquipmentIn, RoomIn
 from app.modules.auth.models import Role, User
+from app.modules.bookings.models import ACTIVE_STATUSES, Booking, BookingEquipment
 from app.modules.equipment.models import Equipment
 from app.modules.rooms.models import Room
 
@@ -103,7 +106,6 @@ def delete_room(db: Session, room_id: int) -> None:
 
 
 def list_equipment(db: Session) -> list[Equipment]:
-    """Уся апаратура, включно зі списаною (публічний /equipment її ховає)."""
     return db.query(Equipment).order_by(Equipment.room_id.nulls_first(), Equipment.category, Equipment.name).all()
 
 
@@ -132,5 +134,19 @@ def update_equipment(db: Session, equipment_id: int, data: EquipmentIn) -> Equip
 
 
 def delete_equipment(db: Session, equipment_id: int) -> None:
+    """Списання = видалення. Рядки в минулих бронюваннях зникають (ON DELETE CASCADE),
+    але з активних бронювань видаляти не даємо — спершу менеджер має їх змінити чи скасувати."""
     item = _get(db, Equipment, equipment_id, "Equipment")
-    _delete(db, item, "Equipment is used in bookings, mark it written_off instead")
+    in_active = (
+        db.query(BookingEquipment.booking_id)
+        .join(Booking)
+        .filter(
+            BookingEquipment.equipment_id == equipment_id,
+            Booking.status.in_(ACTIVE_STATUSES),
+            Booking.end_time > datetime.now(UTC),
+        )
+        .first()
+    )
+    if in_active:
+        raise InUse("Equipment is used in active bookings")
+    _delete(db, item, "Equipment is used in bookings")
