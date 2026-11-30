@@ -11,7 +11,7 @@ from sqlalchemy import and_, func, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.modules.auth.models import Role, User, has_role
+from app.modules.auth.models import User
 from app.modules.bookings.models import ACTIVE_STATUSES, BlockedSlot, Booking, BookingEquipment, BookingStatus
 from app.modules.bookings.schemas import SubmitRequest
 from app.modules.equipment.models import Equipment, EquipmentStatus, EquipmentType
@@ -123,9 +123,11 @@ def _validate_slot(room: Room, start: datetime, end: datetime, at: datetime) -> 
 # --- Клієнт
 
 
-def get_slots(db: Session, room_id: int, day: date) -> list[dict]:
+def get_slots(db: Session, room_id: int, day: date, user: User | None = None) -> list[dict]:
     """Сітка 30-хв слотів на день: free / busy / blocked."""
     room = _get_room(db, room_id)
+    if not room.visible_to(user):
+        raise RoomNotFound("Room not found")
     day_start = datetime.combine(day, room.open_from, KYIV)
     day_end = datetime.combine(day, room.open_to, KYIV)
     at = now()
@@ -163,7 +165,7 @@ def get_slots(db: Session, room_id: int, day: date) -> list[dict]:
 def hold_slot(db: Session, user: User, room_id: int, start: datetime, end: datetime) -> Booking:
     """Крок 1: займає слот на 5 хв, поки користувач заповнює заявку."""
     room = _get_room(db, room_id)
-    if room.is_members_only and not has_role(user.role, Role.KUTIVETS):
+    if not room.visible_to(user):
         raise MembersOnly("This room is for KUT members only")
     at = now()
     _validate_slot(room, start, end, at)

@@ -40,6 +40,19 @@ def get_current_user(
     return user
 
 
+def get_optional_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """Для публічних ендпоінтів, де відповідь залежить від ролі: без токена або з невалідним — None (гість)."""
+    if credentials is None:
+        return None
+    try:
+        return get_current_user(credentials, db)
+    except HTTPException:
+        return None
+
+
 def require_role(minimum: str):
     """Пропускає користувачів з роллю `minimum` або вищою (див. ієрархію в Role), інакше 403."""
     minimum = Role(minimum)  # опечатка в ролі — ValueError одразу при старті, а не на запиті
