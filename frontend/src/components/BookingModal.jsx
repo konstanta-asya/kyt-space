@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  Accordion,
   Alert,
   Badge,
   Button,
@@ -10,6 +11,7 @@ import {
   NumberInput,
   ScrollArea,
   SegmentedControl,
+  Spoiler,
   Stack,
   Table,
   Text,
@@ -35,10 +37,67 @@ function useSecondsLeft(until) {
   return Math.max(0, Math.floor((new Date(until).getTime() - now) / 1000))
 }
 
-// Таблиця переносної апаратури: чекбокс — беру, кількість — лише для відмічених і лише якщо є з чого обирати
+const CATEGORY_ORDER = ['Мікрофони', 'Стійки', 'Шнури', 'Інструменти', 'Апаратура', 'Аксесуари']
+
+function EquipmentRows({ items, selected, onToggle, onQuantity }) {
+  return (
+    <Table highlightOnHover verticalSpacing={6}>
+      <Table.Tbody>
+        {items.map((item) => {
+          const checked = item.id in selected
+          return (
+            <Table.Tr key={item.id} bg={checked ? 'var(--mantine-color-kut-light)' : undefined}>
+              <Table.Td w={36}>
+                <Checkbox
+                  checked={checked}
+                  onChange={(event) => onToggle(item, event.currentTarget.checked)}
+                  aria-label={item.name}
+                />
+              </Table.Td>
+              <Table.Td onClick={() => onToggle(item, !checked)} style={{ cursor: 'pointer' }}>
+                <Text fz="sm">{item.name}</Text>
+              </Table.Td>
+              <Table.Td w={100} ta="right">
+                {item.total_quantity > 1 && checked ? (
+                  <NumberInput
+                    aria-label={item.name + ', кількість'}
+                    size="xs"
+                    min={1}
+                    max={item.total_quantity}
+                    clampBehavior="strict"
+                    allowDecimal={false}
+                    value={selected[item.id]}
+                    onChange={(value) => onQuantity(item, Number(value) || 1)}
+                  />
+                ) : (
+                  <Text fz="xs" c="dimmed">
+                    {item.total_quantity > 1 ? 'до ' + item.total_quantity + ' шт.' : '1 шт.'}
+                  </Text>
+                )}
+              </Table.Td>
+            </Table.Tr>
+          )
+        })}
+      </Table.Tbody>
+    </Table>
+  )
+}
+
+// Переносна апаратура: групи за категоріями (акордеон), пошук — плоским списком.
+// Чекбокс — беру; кількість — лише для відмічених і лише якщо є з чого обирати.
 function EquipmentPicker({ items, selected, onChange }) {
   const [query, setQuery] = useState('')
-  const shown = items.filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const search = query.trim().toLowerCase()
+  // без Object.groupBy: його немає в Safari до 17.4, а більшість заходить з телефонів
+  const byCategory = items.reduce((acc, item) => {
+    const category = item.category || 'Інше'
+    ;(acc[category] ||= []).push(item)
+    return acc
+  }, {})
+  const groups = Object.entries(byCategory).sort(
+    ([a], [b]) => (CATEGORY_ORDER.indexOf(a) + 1 || 99) - (CATEGORY_ORDER.indexOf(b) + 1 || 99),
+  )
+  const selectedCount = Object.keys(selected).length
 
   function toggle(item, checked) {
     const next = { ...selected }
@@ -47,78 +106,72 @@ function EquipmentPicker({ items, selected, onChange }) {
     onChange(next)
   }
 
+  const rowProps = {
+    selected,
+    onToggle: toggle,
+    onQuantity: (item, quantity) => onChange({ ...selected, [item.id]: quantity }),
+  }
+  const found = search ? items.filter((item) => item.name.toLowerCase().includes(search)) : []
+
   return (
     <Stack gap="xs">
       <Group justify="space-between">
         <Text fz="sm" fw={500}>
           Переносна апаратура
         </Text>
-        {Object.keys(selected).length > 0 && (
+        {selectedCount > 0 && (
           <Badge variant="light" color="kut">
-            Обрано: {Object.keys(selected).length}
+            Обрано: {selectedCount}
           </Badge>
         )}
       </Group>
 
       {items.length > SEARCH_FROM && (
         <TextInput
-          placeholder="Пошук апаратури"
+          placeholder="Пошук: мікрофон, XLR, стійка…"
           leftSection={<IconSearch size={16} />}
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
         />
       )}
 
-      <ScrollArea.Autosize mah={320} type="auto">
-        <Table highlightOnHover verticalSpacing={6}>
-          <Table.Tbody>
-            {shown.map((item) => {
-              const checked = item.id in selected
+      <ScrollArea.Autosize mah={400} type="auto">
+        {search ? (
+          found.length ? (
+            <EquipmentRows items={found} {...rowProps} />
+          ) : (
+            <Text fz="sm" c="dimmed" py="sm">
+              Нічого не знайдено.
+            </Text>
+          )
+        ) : (
+          <Accordion multiple variant="separated" radius="md">
+            {groups.map(([category, groupItems]) => {
+              const picked = groupItems.filter((item) => item.id in selected).length
               return (
-                <Table.Tr key={item.id} bg={checked ? 'var(--mantine-color-kut-light)' : undefined}>
-                  <Table.Td w={36}>
-                    <Checkbox
-                      checked={checked}
-                      onChange={(event) => toggle(item, event.currentTarget.checked)}
-                      aria-label={item.name}
-                    />
-                  </Table.Td>
-                  <Table.Td onClick={() => toggle(item, !checked)} style={{ cursor: 'pointer' }}>
-                    <Text fz="sm">{item.name}</Text>
-                  </Table.Td>
-                  <Table.Td w={110} ta="right">
-                    {item.total_quantity > 1 ? (
-                      checked ? (
-                        <NumberInput
-                          aria-label={item.name + ', кількість'}
-                          size="xs"
-                          min={1}
-                          max={item.total_quantity}
-                          clampBehavior="strict"
-                          allowDecimal={false}
-                          value={selected[item.id]}
-                          onChange={(value) => onChange({ ...selected, [item.id]: Number(value) || 1 })}
-                        />
-                      ) : (
-                        <Text fz="xs" c="dimmed">
-                          до {item.total_quantity} шт.
+                <Accordion.Item key={category} value={category}>
+                  <Accordion.Control>
+                    <Group justify="space-between" pr="xs">
+                      <Text fz="sm" fw={500}>
+                        {category}{' '}
+                        <Text span c="dimmed" fz="xs">
+                          {groupItems.length}
                         </Text>
-                      )
-                    ) : (
-                      <Text fz="xs" c="dimmed">
-                        1 шт.
                       </Text>
-                    )}
-                  </Table.Td>
-                </Table.Tr>
+                      {picked > 0 && (
+                        <Badge size="sm" variant="filled" color="kut">
+                          {picked}
+                        </Badge>
+                      )}
+                    </Group>
+                  </Accordion.Control>
+                  <Accordion.Panel>
+                    <EquipmentRows items={groupItems} {...rowProps} />
+                  </Accordion.Panel>
+                </Accordion.Item>
               )
             })}
-          </Table.Tbody>
-        </Table>
-        {shown.length === 0 && (
-          <Text fz="sm" c="dimmed" py="sm">
-            Нічого не знайдено.
-          </Text>
+          </Accordion>
         )}
       </ScrollArea.Autosize>
     </Stack>
@@ -254,9 +307,11 @@ export default function BookingModal({ booking, room, onClose }) {
             />
 
             {inRoom.length > 0 && (
-              <Text fz="xs" c="dimmed">
-                У кімнаті вже є: {inRoom.map((item) => item.name).join(', ')}
-              </Text>
+              <Spoiler maxHeight={40} showLabel="Показати все" hideLabel="Згорнути" fz="xs">
+                <Text fz="xs" c="dimmed">
+                  У кімнаті вже є: {inRoom.map((item) => item.name).join(', ')}
+                </Text>
+              </Spoiler>
             )}
           </Stack>
         </Grid.Col>
