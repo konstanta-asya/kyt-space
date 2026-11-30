@@ -1,0 +1,1282 @@
+[
+  {
+    "name": "Поп-фільтр",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Вітрозахист для мікрофонів",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "RODE PODMIC динамічний мікрофон для подкастів",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 4
+  },
+  {
+    "name": "Динамічний вокальний мікрофон AKG D5",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Динамічний вокальний мікрофон AKG D5",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Audio technica ATM650 інструментальний мікрофон",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "AKG P4 інструментальний мікрофон",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "AKG p220 студійний мікрофон",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Peavey pv i2 (золотий)",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "AKG C519 ML інструментальний мікрофон",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "AKG Perception wireless 45 Instrumental Set",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Студійні коденсаторні мікрофони Behringer C2",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "П'єза-звукознімач для акустичної гітари Cherub QH-6A",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "П'єза-звукознімач кліпса для акустичної гітари Cherub",
+    "category": "Мікрофони",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Навушники BEYERDYNAMIC DT770 PRO",
+    "category": "Мікрофони",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Шнури живлення",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Шнур живлення 3xo.75мм^2",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Bluetooth Adapter K16 (ресивер)",
+    "category": "Шнури",
+    "room": "Переговорка",
+    "type": "stationary",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Подовжувач для міні-Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Перехідник 2RCA-мініJack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Перехідник з мініJack - Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 5
+  },
+  {
+    "name": "XLR(мама)-Jack-6м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-Jack-5м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "XLR-Jack-3м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "XLR-Jack-2м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Шнур міні Jack - 2 Jack (AUX)-5м",
+    "category": "Шнури",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Шнур міні Jack - 2 Jack (AUX)-2м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Шнур міні Jack - 2 Jack (AUX)-3m",
+    "category": "Шнури",
+    "room": "Переговорка",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Патч Jack-Jack ROCKBOARD",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Патч Jack-Jack (короткий шнур)",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Патч XLR - Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Jack-Jack-9м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Jack-Jack-6м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Jack-Jack-5м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Jack-Jack-5.5м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Jack-Jack-4.5м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Jack-Jack-3м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 8
+  },
+  {
+    "name": "XLR-XLR-3м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-7м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-9м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 10
+  },
+  {
+    "name": "XLR-XLR-8м (папа-папа)",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-6м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-5м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-3м",
+    "category": "Шнури",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-10м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-11м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-14м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "XLR-XLR-15м",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Jack-miniJack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "speakON - speakON",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Кабель для WIFI",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 5
+  },
+  {
+    "name": "Перехідник з мініJack - lightning",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Перехідник з мініJack - typeC",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Живлення - speakON",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "VGA - VGA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Блок живлення AC/DC Adaptor 12V 1000mA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Блок живлення Yamaha PA-3C 110mA 12V",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "RCA-RCA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "3RCA-3RCA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "2RCA-2RCA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "2RCA - міні-Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 4
+  },
+  {
+    "name": "2RCA - DIN",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "DIN - DIN",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "DIN - mini-Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "RCA - XLR",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "DIN - XLR",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "mini DIN - mini DIN",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "міні-Jack - міні-Jack",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 7
+  },
+  {
+    "name": "Шнур USB-type C",
+    "category": "Шнури",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Шнур USB-type C",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Шнур USB type B",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Перехідник артурія міді 2USB-B - USB-B",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Перехідник DVI - VGA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "HDMI - VGA",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "USB - micro usb",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Micro usb - micro usb",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Подовжувач",
+    "category": "Шнури",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 6
+  },
+  {
+    "name": "Стійка Quiklol для мікрофону A492 BK EU (журавль)",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для колонок SoundKing",
+    "category": "Стійки",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Стійка СТПГ",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка Quiklol для мікрофону (журавль)",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 2
+  },
+  {
+    "name": "Стійка PROEL (журавль)",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Стійка для мікрофона K&M (не журавль)",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для мікрофона GATOR FRAMEWORKS GFW-MIC-2120",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для мікрофона GATOR FRAMEWORKS GFW-MIC-2120",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для гітари Quiklok",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для гітари Soundking",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Стійка для крешу",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка-сидіння для стільця для барабанів",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для тарілки Gibraltar",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Cтійка напольна для бочки",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Очищувач для тарілок",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Пюпітр Quik Lok MS335",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Настільна стійка для мікрофону Soundking",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тримач для мікрофону пастка великі",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 6
+  },
+  {
+    "name": "Тримач для мікрофону AKG павук",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійки для PODMIC",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 4
+  },
+  {
+    "name": "Тримач для мікрофону пастка 20-35 мм",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 6
+  },
+  {
+    "name": "Cтійка Quiklok для студійних моніторів",
+    "category": "Стійки",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Direct box proel 100p",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Direct box proel 100p",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Мультикор PROEL EBN 1604 STAGEBOX",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Мікшерний пульт Soundcraft Spirit Folio SX",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Pioneer DJ DDJ-400",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стабілізатор напруги мережі Stab-2000 +",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стабілізатор напруги мережі Stab-2000 +",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стабілізатор напруги мережі Stab Energy 2000 +",
+    "category": "Апаратура",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стабілізатор напруги мережі Stab Energy 2000 +",
+    "category": "Апаратура",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стабілізатор напруги мережі Stab-2000",
+    "category": "Апаратура",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тарілка Zildjian crash 16\"",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тарілка Zildjian crash 18\"",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тарілка Zildjian rock crash 20\"",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Ключ для барабанів Evans",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 3
+  },
+  {
+    "name": "Каподастр",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Щітки для барабанів металеві",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 4
+  },
+  {
+    "name": "Щітки для барабанів пластикові Rivera",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Рути дерев'яні для барабанів",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Алюмінієві палички для барабанів Fleor",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Дерев'яні палички для барабанів",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Ремінь для гітари",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тюнер для гітари JOYO",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тюнер для гітари KORG",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тюнер-метроном Fzone FMT-600",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Замок для хета",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Ключ для намотки струн Ibanez",
+    "category": "Аксесуари",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Кахон",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "repair",
+    "total_quantity": 1
+  },
+  {
+    "name": "Губна гармошка SilverStar Hohner",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Маракаси Alice",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Електро гітара Vision by MSA",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Губна гармошка Suzuki Winner",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Кораловий бубен",
+    "category": "Інструменти",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Аудіокарта Scarlett 18i20",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Міді ARTURIA",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "ПІдставка для аудіокарти",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Підставка для міді",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Ноут + зарядка",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Колонки genius",
+    "category": "Інструменти",
+    "room": "Звукарська/Подкаст-студія",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Колонки ESTONIA 25AC-311",
+    "category": "Інструменти",
+    "room": "Переговорка",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Mackie колонкі + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Стійки до колонок QUIKLOK",
+    "category": "Стійки",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Педаль до ф-но NUX",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка клавішного інструмента QUIK LOK T20BK",
+    "category": "Стійки",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Фортепіано NUX NPK-20 + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка Quicklok для пульта",
+    "category": "Стійки",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "PRO FX 12 мікшерний пульт + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка до пульта QUIKLOK",
+    "category": "Стійки",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Marshall гітарний ламповий комбік + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Fender гітарна педаль",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Fender гітарний комбік + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Стійка для гітарного комбіка FRAMEWORKS",
+    "category": "Стійки",
+    "room": null,
+    "type": "portable",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Ampeg басовий комбік + живлення",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "TAMA Stagestar барабанна установка",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тарілки Zildjian ride+hat",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Тарілка Sabian crash 16\"",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Тарілка Paiste crash 18\"",
+    "category": "Апаратура",
+    "room": "Репетиційна №3",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Yamaha power amplifier p5000s",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Пульт Yamaha MX12/4",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Електро-барабани DTX452k drums",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 1
+  },
+  {
+    "name": "Колонка Alto professional TS115 true sonic",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  },
+  {
+    "name": "Колонка MAG",
+    "category": "Апаратура",
+    "room": "Репетиційна №2",
+    "type": "stationary",
+    "status": "ok",
+    "total_quantity": 2
+  }
+]

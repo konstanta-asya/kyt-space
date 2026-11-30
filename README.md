@@ -35,8 +35,9 @@ docker compose up --build
 docker compose exec backend alembic upgrade head
 docker compose exec backend python -m app.seed
 ```
-Seed-скрипт наповнює `rooms` і `equipment` тестовими даними, ідемпотентний
-(повторний запуск не створює дублів).
+Seed-скрипт наповнює `rooms` і `equipment`, ідемпотентний (повторний запуск не створює дублів).
+Апаратура — справжній інвентар з інвентаризації (осінь 2026) у `backend/app/seed_equipment.json`:
+склад → переносна, кімнати → стаціонарна; поламане — статус `repair`.
 
 ## Ендпоінти
 - `GET /health` — health-check

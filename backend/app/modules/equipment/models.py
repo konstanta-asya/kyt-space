@@ -22,6 +22,7 @@ class Equipment(Base):
     id = Column(Integer, primary_key=True)
     room_id = Column(Integer, ForeignKey("rooms.id"), nullable=True)
     name = Column(String(255), nullable=False)
+    category = Column(String(50))  # Мікрофони, Шнури, Стійки, Апаратура, Інструменти, Аксесуари
     type = Column(String(20), nullable=False)
     status = Column(String(20), nullable=False, default=EquipmentStatus.OK.value)
     total_quantity = Column(Integer)

@@ -7,6 +7,7 @@ class EquipmentResponse(BaseModel):
     id: int
     room_id: int | None
     name: str
+    category: str | None
     type: str
     status: str
     total_quantity: int | None

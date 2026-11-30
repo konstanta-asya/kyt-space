@@ -4,10 +4,12 @@
 Скрипт ідемпотентний — повторний запуск не створює дублів.
 """
 
+import json
 from datetime import time
+from pathlib import Path
 
 from app.core.db import SessionLocal
-from app.modules.equipment.models import Equipment, EquipmentStatus, EquipmentType
+from app.modules.equipment.models import Equipment, EquipmentStatus
 from app.modules.rooms.models import Room
 
 ROOMS = [
@@ -63,43 +65,9 @@ ROOMS = [
     ),
 ]
 
-EQUIPMENT = [
-    dict(
-        room_name="Репетиційна №2",
-        name="Барабанна установка",
-        type=EquipmentType.STATIONARY,
-        status=EquipmentStatus.OK,
-        total_quantity=None,
-    ),
-    dict(
-        room_name="Репетиційна №3",
-        name="Гітарний підсилювач",
-        type=EquipmentType.STATIONARY,
-        status=EquipmentStatus.REPAIR,
-        total_quantity=None,
-    ),
-    dict(
-        room_name="Звукарська/Подкаст-студія",
-        name="Аудіомікшер",
-        type=EquipmentType.STATIONARY,
-        status=EquipmentStatus.OK,
-        total_quantity=None,
-    ),
-    dict(
-        room_name=None,
-        name="Мікрофон",
-        type=EquipmentType.PORTABLE,
-        status=EquipmentStatus.OK,
-        total_quantity=3,
-    ),
-    dict(
-        room_name=None,
-        name="Кабель XLR",
-        type=EquipmentType.PORTABLE,
-        status=EquipmentStatus.OK,
-        total_quantity=5,
-    ),
-]
+# Справжній інвентар (Інвентаризація, осінь 2026): склад -> переносна апаратура, кімнати -> стаціонарна.
+# Згенеровано з таблиці інвентаризації; оновлювати — перегенерувати файл.
+EQUIPMENT = json.loads((Path(__file__).parent / "seed_equipment.json").read_text(encoding="utf-8"))
 
 
 def seed_rooms(db) -> None:
@@ -112,22 +80,29 @@ def seed_rooms(db) -> None:
 
 
 def seed_equipment(db) -> None:
+    rooms = {room.name: room.id for room in db.query(Room)}
+    seeded = set()
     for data in EQUIPMENT:
-        if db.query(Equipment).filter(Equipment.name == data["name"]).first():
-            continue
-        room_id = None
-        if data["room_name"] is not None:
-            room = db.query(Room).filter(Room.name == data["room_name"]).first()
-            room_id = room.id if room else None
-        db.add(
-            Equipment(
-                room_id=room_id,
-                name=data["name"],
-                type=data["type"].value,
-                status=data["status"].value,
-                total_quantity=data["total_quantity"],
-            )
+        room_id = rooms.get(data["room"]) if data["room"] else None
+        # ключ — назва + кімната + статус: та сама позиція буває і справна, і в ремонті
+        item = (
+            db.query(Equipment)
+            .filter(Equipment.name == data["name"], Equipment.room_id == room_id, Equipment.status == data["status"])
+            .first()
         )
+        if item is None:
+            item = Equipment(name=data["name"], room_id=room_id, status=data["status"])
+            db.add(item)
+        item.category = data["category"]
+        item.type = data["type"]
+        item.total_quantity = data["total_quantity"]
+        seeded.add(item)
+
+    # Чого немає в інвентаризації (старі тестові позиції, рядок зі старим статусом) — списуємо.
+    # Не видаляємо: на апаратуру можуть посилатися бронювання.
+    for item in db.query(Equipment):
+        if item not in seeded:
+            item.status = EquipmentStatus.WRITTEN_OFF.value
 
 
 def main() -> None:
