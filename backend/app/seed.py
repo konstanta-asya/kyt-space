@@ -14,6 +14,7 @@ ROOMS = [
     dict(
         name="Репетиційна №2",
         description="Репетиційна кімната.",
+        booking_types=["rehearsal"],
         capacity=6,
         area=25,
         is_members_only=False,
@@ -23,6 +24,7 @@ ROOMS = [
     dict(
         name="Репетиційна №3",
         description="Репетиційна кімната.",
+        booking_types=["rehearsal"],
         capacity=10,
         area=40,
         is_members_only=False,
@@ -31,6 +33,7 @@ ROOMS = [
     ),
     dict(
         name="Звукарська/Подкаст-студія",
+        booking_types=["rental", "podcast"],
         description="Звукоізольована студія для запису подкастів.",
         capacity=4,
         area=15,
@@ -40,6 +43,7 @@ ROOMS = [
     ),
     dict(
         name="Лаунж",
+        booking_types=["event"],
         description="Зона відпочинку — лише для кутівців.",
         capacity=15,
         area=50,
@@ -49,6 +53,7 @@ ROOMS = [
     ),
     dict(
         name="Переговорка",
+        booking_types=["event"],
         description="Кімната для зустрічей — лише для кутівців.",
         capacity=8,
         area=20,
@@ -99,7 +104,9 @@ EQUIPMENT = [
 
 def seed_rooms(db) -> None:
     for data in ROOMS:
-        if db.query(Room).filter(Room.name == data["name"]).first():
+        room = db.query(Room).filter(Room.name == data["name"]).first()
+        if room:
+            room.booking_types = data["booking_types"]  # типи — захардкожена властивість, оновлюємо й наявні
             continue
         db.add(Room(**data))
 
