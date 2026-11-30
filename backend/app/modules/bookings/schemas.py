@@ -18,7 +18,7 @@ class EquipmentItem(BaseModel):
 
 
 class SubmitRequest(BaseModel):
-    type: BookingType = BookingType.REHEARSAL
+    type: BookingType | None = None  # None = перший дозволений тип кімнати (rooms.booking_types)
     comment: str | None = Field(default=None, max_length=1000)
     equipment: list[EquipmentItem] = []
 

@@ -168,7 +168,8 @@
   "photo_url": "string|null",
   "is_members_only": true,       // boolean
   "open_from": "time (ISO ...Z)",
-  "open_to": "time (ISO ...Z)"
+  "open_to": "time (ISO ...Z)",
+  "booking_types": ["rehearsal"] // дозволені типи бронювань; перший — за замовчуванням
 }
 ```
 > Багато полів nullable — фронт має бути готовий до `null` і не ламатись.
@@ -204,7 +205,7 @@
 ### SubmitRequest (тіло `POST /bookings/{id}/submit`)
 ```json
 {
-  "type": "rehearsal",                               // за замовчуванням rehearsal
+  "type": "podcast",                                 // опційно; лише з room.booking_types, інакше 400. Без нього — перший тип кімнати
   "comment": "string|null",                          // ≤ 1000 символів
   "equipment": [{ "equipment_id": 5, "quantity": 2 }] // лише portable + ok; можна []
 }
@@ -244,6 +245,6 @@
 - **role:** `client` | `kutivets` | `admin` | `manager` | `superadmin`
 - **equipment.type:** `stationary` | `portable`
 - **equipment.status:** `ok` | `repair` | `written_off`
-- **booking.type:** `rehearsal` | `podcast` | `event`
+- **booking.type:** `rehearsal` | `rental` | `podcast` | `event` — дозволені для кімнати перелічені в `room.booking_types`
 - **booking.status:** `holding` | `pending` | `confirmed` | `cancelled` | `rejected`
 - **slot.status:** `free` | `busy` | `blocked`

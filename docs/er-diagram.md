@@ -31,6 +31,7 @@ erDiagram
         bool is_members_only
         time open_from "NOT NULL, 09:00"
         time open_to "NOT NULL, 21:00"
+        string_array booking_types
     }
     equipment {
         int id PK
@@ -102,7 +103,8 @@ erDiagram
 - `equipment.room_id` — nullable; заповнене для стаціонарного, порожнє для переносного
 - `equipment.type` — `stationary` | `portable`; `status` — `ok` | `repair` | `written_off`
 - `equipment.total_quantity` — ліміт переносного (напр. 3 мікрофони)
-- `bookings.type` — `rehearsal` | `podcast` | `event`
+- `bookings.type` — `rehearsal` | `rental` | `podcast` | `event`; має входити в `rooms.booking_types`
+- `rooms.booking_types` — дозволені типи: репетиційні `{rehearsal}`, звукарська `{rental,podcast}`, Лаунж/Переговорка `{event}`; перший — за замовчуванням
 - `bookings.status` — `holding` | `pending` | `confirmed` | `cancelled` | `rejected`
 - `bookings.hold_expires_at` — час протухання 5-хв lock
 - `bookings` — `EXCLUDE USING gist (room_id WITH =, tstzrange(start_time, end_time) WITH &&) WHERE status IN ('holding','pending','confirmed')` (потрібне розширення `btree_gist`). Прострочені hold сервіс видаляє перед створенням нового

@@ -10,6 +10,7 @@ from app.modules.auth.models import User
 
 class BookingType(str, enum.Enum):
     REHEARSAL = "rehearsal"
+    RENTAL = "rental"  # оренда звукарської
     PODCAST = "podcast"
     EVENT = "event"
 
@@ -54,7 +55,7 @@ class Booking(Base):
         CheckConstraint(
             "status IN ('holding', 'pending', 'confirmed', 'cancelled', 'rejected')", name="bookings_status_valid"
         ),
-        CheckConstraint("type IN ('rehearsal', 'podcast', 'event')", name="bookings_type_valid"),
+        CheckConstraint("type IN ('rehearsal', 'rental', 'podcast', 'event')", name="bookings_type_valid"),
         # Захист від подвійного бронювання на рівні БД: активні бронювання однієї кімнати не перетинаються.
         ExcludeConstraint(
             ("room_id", "="),
