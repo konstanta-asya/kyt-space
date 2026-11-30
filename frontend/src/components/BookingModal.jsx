@@ -28,13 +28,21 @@ import { useApi } from '../useApi.js'
 
 const SEARCH_FROM = 6 // пошук показуємо, коли апаратури більше, ніж влазить без прокрутки
 
-function useSecondsLeft(until) {
+const HOLD_MS = 5 * 60 * 1000
+
+// Відлік від відкриття форми, а не від годинника пристрою: якщо телефон поспішає чи відстає,
+// порівняння з серверним hold_expires_at показало б не той час (або одразу «вийшов»).
+// Тривалість hold беремо з самих серверних міток.
+function useSecondsLeft(booking) {
+  const [deadline] = useState(
+    () => Date.now() + (Date.parse(booking.hold_expires_at) - Date.parse(booking.created_at) || HOLD_MS),
+  )
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(timer)
   }, [])
-  return Math.max(0, Math.floor((new Date(until).getTime() - now) / 1000))
+  return Math.max(0, Math.floor((deadline - now) / 1000))
 }
 
 const CATEGORY_ORDER = ['Мікрофони', 'Стійки', 'Шнури', 'Інструменти', 'Апаратура', 'Аксесуари']
@@ -189,7 +197,7 @@ export default function BookingModal({ booking, room, onClose }) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
   const [submitted, setSubmitted] = useState(false)
-  const secondsLeft = useSecondsLeft(booking.hold_expires_at)
+  const secondsLeft = useSecondsLeft(booking)
   const expired = secondsLeft === 0 && !submitted
 
   const { data: equipment } = useApi(getEquipment, [])
