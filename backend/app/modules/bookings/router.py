@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
-from app.modules.auth.dependencies import get_current_user, require_role
+from app.modules.auth.dependencies import get_current_user, get_optional_user, require_role
 from app.modules.auth.models import Role, User
 from app.modules.bookings import service
 from app.modules.bookings.models import BookingStatus
@@ -21,7 +21,7 @@ from app.modules.bookings.schemas import (
 router = APIRouter()
 blocked_router = APIRouter()
 
-manager_only = require_role(Role.MANAGER, Role.SUPERADMIN)
+manager_only = require_role(Role.MANAGER)  # manager і superadmin
 
 _STATUS_CODES = {
     service.RoomNotFound: status.HTTP_404_NOT_FOUND,
@@ -46,10 +46,10 @@ def _http(err: service.BookingError) -> HTTPException:
 
 
 @router.get("/slots", response_model=list[SlotResponse])
-def get_slots(room_id: int, date: date, db: Session = Depends(get_db)):
+def get_slots(room_id: int, date: date, user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
     """Сітка слотів кімнати на день. Доступна без авторизації, без даних клієнтів."""
     try:
-        return service.get_slots(db, room_id, date)
+        return service.get_slots(db, room_id, date, user)
     except service.BookingError as err:
         raise _http(err) from err
 

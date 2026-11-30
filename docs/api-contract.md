@@ -57,7 +57,10 @@
 | POST | `/auth/login` | Логін | ні | `LoginRequest` | `200` → `TokenResponse` |
 | GET | `/auth/me` | Поточний користувач | **так** | — | `200` → `UserResponse` |
 
-### rooms (усі публічні — токен не потрібен)
+### rooms (публічні; токен опційний)
+> Лаунж і Переговорку (`is_members_only`) API віддає лише кутівцям і вище. Гостю чи клієнту їх немає
+> в `/rooms`, а `/rooms/{id}`, `/rooms/{id}/equipment` і `/bookings/slots` для них дають `404`.
+> Тож фронт просто показує те, що прийшло, і завжди шле токен, якщо він є.
 | Метод | Шлях | Опис | Токен? | Відповідь |
 | --- | --- | --- | --- | --- |
 | GET | `/rooms` | Список кімнат | ні | `200` → `RoomResponse[]` |
@@ -243,6 +246,8 @@
 ## Значення (не суворий enum у схемі, але фронт має їх знати)
 
 - **role:** `client` | `kutivets` | `admin` | `manager` | `superadmin`
+  — лінійна ієрархія: кожна роль має всі права попередніх (напр. `manager` може все, що `kutivets`).
+  Фронт показує розділи за принципом «роль ≥ потрібної», а не точним збігом.
 - **equipment.type:** `stationary` | `portable`
 - **equipment.status:** `ok` | `repair` | `written_off`
 - **booking.type:** `rehearsal` | `rental` | `podcast` | `event` — дозволені для кімнати перелічені в `room.booking_types`
