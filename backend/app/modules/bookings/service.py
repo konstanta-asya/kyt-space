@@ -253,17 +253,26 @@ def list_my_bookings(db: Session, user: User) -> list[Booking]:
 
 
 def cancel_booking(db: Session, user: User, booking_id: int) -> Booking:
-    """Скасувати можна завжди до початку; менш ніж за 24 год — late_cancel (штрафне)."""
+    """Скасувати можна завжди до початку; менш ніж за 24 год — late_cancel (штрафне).
+    Hold (заявку ще не подано) просто видаляється."""
     booking = _get_own_booking(db, user, booking_id)
     at = now()
     if booking.status not in ACTIVE_STATUSES:
         raise InvalidTransition(f"Cannot cancel booking in status {booking.status}")
     if booking.start_time <= at:
         raise InvalidTransition("Booking has already started")
-    booking.late_cancel = booking.status != BookingStatus.HOLDING.value and booking.start_time - at < FREE_CANCEL_BEFORE
+    if booking.status == BookingStatus.HOLDING.value:
+        # Hold — ще не бронювання, а лише 5-хв lock: видаляємо, як і прострочені hold,
+        # щоб відпущені слоти не засмічували історію користувача
+        db.delete(booking)
+        db.commit()
+        booking.status = BookingStatus.CANCELLED.value  # для відповіді; в БД рядка вже немає
+        booking.cancelled_at = at
+        booking.hold_expires_at = None
+        return booking
+    booking.late_cancel = booking.start_time - at < FREE_CANCEL_BEFORE
     booking.status = BookingStatus.CANCELLED.value
     booking.cancelled_at = at
-    booking.hold_expires_at = None
     db.commit()
     db.refresh(booking)
     return booking
