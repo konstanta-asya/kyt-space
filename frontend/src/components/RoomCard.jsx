@@ -1,5 +1,5 @@
 import { Badge, Box, Button, Card, Group, Stack, Text, Title } from '@mantine/core'
-import { IconArrowRight, IconClock, IconLock, IconRuler2, IconUsers } from '@tabler/icons-react'
+import { IconArrowRight, IconClock, IconRuler2, IconUsers } from '@tabler/icons-react'
 import { Link } from 'react-router-dom'
 import { formatHours } from '../rooms.js'
 import RoomImage from './RoomImage.jsx'
@@ -21,18 +21,6 @@ export default function RoomCard({ room, equipment }) {
     >
       <Card.Section pos="relative" style={{ overflow: 'hidden' }}>
         <RoomImage room={room} h={220} iconSize={56} />
-        {room.is_members_only && (
-          <Badge
-            pos="absolute"
-            top={14}
-            left={14}
-            leftSection={<IconLock size={12} />}
-            variant="filled"
-            color="dark.8"
-          >
-            Лише для кутівців
-          </Badge>
-        )}
       </Card.Section>
 
       <Stack gap="md" mt="lg" style={{ flex: 1 }}>

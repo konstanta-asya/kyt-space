@@ -85,3 +85,26 @@ export function loginUser(email, password) {
 export function getCurrentUser(signal) {
   return request('/auth/me', { signal })
 }
+
+// date — рядок 'YYYY-MM-DD'
+export function getSlots(roomId, date, signal) {
+  return request('/bookings/slots?room_id=' + roomId + '&date=' + date, { signal })
+}
+
+// Крок 1: тримаємо слот 5 хв. start/end — ISO з часовою зоною
+export function holdBooking(roomId, start, end) {
+  return request('/bookings', { method: 'POST', body: { room_id: roomId, start_time: start, end_time: end } })
+}
+
+// Крок 2: подаємо заявку
+export function submitBooking(id, data) {
+  return request('/bookings/' + id + '/submit', { method: 'POST', body: data })
+}
+
+export function getMyBookings(signal) {
+  return request('/bookings/me', { signal })
+}
+
+export function cancelBooking(id) {
+  return request('/bookings/' + id + '/cancel', { method: 'POST' })
+}

@@ -22,7 +22,6 @@ import {
   IconCalendarPlus,
   IconCheck,
   IconClock,
-  IconLock,
   IconRuler2,
   IconTool,
   IconUsers,
@@ -118,11 +117,6 @@ export default function RoomPage() {
           <Grid.Col span={{ base: 12, md: 5 }}>
             <Stack gap="xl">
               <div>
-                {room.is_members_only && (
-                  <Badge leftSection={<IconLock size={12} />} variant="light" mb="sm">
-                    Лише для кутівців
-                  </Badge>
-                )}
                 <Title order={1} fz={{ base: 28, md: 40 }}>
                   {room.name}
                 </Title>
@@ -173,7 +167,7 @@ export default function RoomPage() {
 
               <Button
                 component={Link}
-                to="/schedule"
+                to={'/schedule?room=' + room.id}
                 size="lg"
                 leftSection={<IconCalendarPlus size={20} />}
                 fullWidth

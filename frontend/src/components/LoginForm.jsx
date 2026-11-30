@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Alert, Button, PasswordInput, Stack, TextInput } from '@mantine/core'
 import { IconAlertCircle, IconAt, IconCircleCheck, IconLock, IconLogin2 } from '@tabler/icons-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { clearToken, getCurrentUser, loginUser, setToken } from '../api.js'
 
 export default function LoginForm({ onLogin, initialEmail = '' }) {
   const justRegistered = Boolean(initialEmail)
   const navigate = useNavigate()
+  // напр. з розкладу: після входу повертаємо туди, звідки прийшли
+  const from = useLocation().state?.from || '/'
   const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -29,7 +31,7 @@ export default function LoginForm({ onLogin, initialEmail = '' }) {
       })
 
       onLogin(user)
-      navigate('/')
+      navigate(from)
     } catch (err) {
       setError(
         err.status === 401
