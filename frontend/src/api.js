@@ -108,3 +108,57 @@ export function getMyBookings(signal) {
 export function cancelBooking(id) {
   return request('/bookings/' + id + '/cancel', { method: 'POST' })
 }
+
+// --- Кабінет менеджера
+
+function query(params) {
+  const search = new URLSearchParams(Object.entries(params).filter(([, value]) => value))
+  return search.size ? '?' + search : ''
+}
+
+// params: { status, room_id, date }
+export function getBookings(params, signal) {
+  return request('/bookings' + query(params), { signal })
+}
+
+export function reviewBooking(id, confirm) {
+  return request('/bookings/' + id + (confirm ? '/confirm' : '/reject'), { method: 'POST', showDetail: true })
+}
+
+// params: { room_id, date }
+export function getBlocks(params, signal) {
+  return request('/blocked-slots' + query(params), { signal })
+}
+
+// data: { room_ids (null = усі кімнати), start_time, end_time, reason }
+export function createBlocks(data) {
+  return request('/blocked-slots', { method: 'POST', body: data, showDetail: true })
+}
+
+export function deleteBlock(id) {
+  return request('/blocked-slots/' + id, { method: 'DELETE', showDetail: true })
+}
+
+// --- Адмінка (лише superadmin)
+
+export function getUsers(signal) {
+  return request('/admin/users', { signal })
+}
+
+export function setUserRole(id, role) {
+  return request('/admin/users/' + id, { method: 'PATCH', body: { role }, showDetail: true })
+}
+
+// kind: 'rooms' | 'equipment'; id = null — створити
+export function saveAdminItem(kind, id, data) {
+  const path = '/admin/' + kind + (id ? '/' + id : '')
+  return request(path, { method: id ? 'PUT' : 'POST', body: data, showDetail: true })
+}
+
+export function deleteAdminItem(kind, id) {
+  return request('/admin/' + kind + '/' + id, { method: 'DELETE', showDetail: true })
+}
+
+export function getAllEquipment(signal) {
+  return request('/admin/equipment', { signal })
+}

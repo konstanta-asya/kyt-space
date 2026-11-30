@@ -3,29 +3,11 @@ import { Alert, Badge, Button, Container, Group, Modal, Paper, Skeleton, Stack, 
 import { IconCalendarPlus } from '@tabler/icons-react'
 import { Link, Navigate } from 'react-router-dom'
 import { cancelBooking, getEquipment, getMyBookings, getRooms, getToken } from '../api.js'
-import { bookingErrorMessage, bookingTypeLabel, capitalize, formatTime } from '../schedule.js'
+import { BOOKING_STATUSES as STATUSES, bookingErrorMessage, bookingTypeLabel, formatDay, formatTime } from '../schedule.js'
 import { useApi } from '../useApi.js'
 
-const STATUSES = {
-  holding: { label: 'Оформлюється', color: 'gray' },
-  pending: { label: 'Очікує підтвердження', color: 'yellow' },
-  confirmed: { label: 'Підтверджено', color: 'teal' },
-  cancelled: { label: 'Скасовано', color: 'gray' },
-  rejected: { label: 'Відхилено', color: 'red' },
-}
 const ACTIVE = ['holding', 'pending', 'confirmed']
 const DAY_MS = 24 * 60 * 60 * 1000
-
-function formatDay(iso) {
-  return capitalize(
-    new Date(iso).toLocaleDateString('uk-UA', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'Europe/Kyiv',
-    }),
-  )
-}
 
 function BookingCard({ booking, roomName, equipmentName, onCancel }) {
   const status = STATUSES[booking.status] || { label: booking.status, color: 'gray' }

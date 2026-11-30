@@ -69,7 +69,7 @@
 
 ### equipment (публічний; токен опційний)
 > Апаратуру Лаунжу й Переговорки бачать лише кутівці й вище, як і самі кімнати.
-> Списана (`written_off`) апаратура не віддається ні тут, ні в `/rooms/{id}/equipment`.
+> Статусу «списана» немає: списану апаратуру видаляють з бази.
 | Метод | Шлях | Опис | Токен? | Відповідь |
 | --- | --- | --- | --- | --- |
 | GET | `/equipment` | Список апаратури | ні | `200` → `EquipmentResponse[]` |
@@ -187,7 +187,7 @@
   "name": "string",
   "category": "string|null",        // Мікрофони | Шнури | Стійки | Апаратура | Інструменти | Аксесуари
   "type": "string",                 // значення: stationary | portable
-  "status": "string",               // значення: ok | repair | written_off
+  "status": "string",               // значення: ok | repair
   "total_quantity": "integer|null"  // скільки одиниць; для переносного — ліміт на один і той самий час
 }
 ```
@@ -252,7 +252,7 @@
   — лінійна ієрархія: кожна роль має всі права попередніх (напр. `manager` може все, що `kutivets`).
   Фронт показує розділи за принципом «роль ≥ потрібної», а не точним збігом.
 - **equipment.type:** `stationary` | `portable`
-- **equipment.status:** `ok` | `repair` | `written_off`
+- **equipment.status:** `ok` | `repair`
 - **booking.type:** `rehearsal` | `rental` | `podcast` | `event` — дозволені для кімнати перелічені в `room.booking_types`
 - **booking.status:** `holding` | `pending` | `confirmed` | `cancelled` | `rejected`
 - **slot.status:** `free` | `busy` | `blocked`

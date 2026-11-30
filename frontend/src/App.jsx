@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '@mantine/core'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { clearToken, getCurrentUser, getToken } from './api.js'
 import SiteFooter from './components/SiteFooter.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
+import StaffLayout from './components/StaffLayout.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 import HomePage, { RoomsSection } from './pages/HomePage.jsx'
+import ManagerPage from './pages/ManagerPage.jsx'
 import MyBookingsPage from './pages/MyBookingsPage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
@@ -21,6 +24,29 @@ function ScrollToTop() {
   }, [pathname])
 
   return null
+}
+
+// Публічний сайт: хедер з навігацією для відвідувачів і футер
+function PublicLayout({ user, authLoading, onLogout }) {
+  return (
+    <AppShell header={{ height: 72 }}>
+      <AppShell.Header
+        withBorder={false}
+        style={{
+          background: 'rgba(12, 12, 12, 0.72)',
+          backdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        }}
+      >
+        <SiteHeader user={user} authLoading={authLoading} onLogout={onLogout} />
+      </AppShell.Header>
+
+      <AppShell.Main>
+        <Outlet />
+        <SiteFooter />
+      </AppShell.Main>
+    </AppShell>
+  )
 }
 
 function Layout() {
@@ -65,22 +91,31 @@ function Layout() {
     setUser(null)
   }
 
-  return (
-    <AppShell header={{ height: 72 }}>
-      <ScrollToTop />
-      <AppShell.Header
-        withBorder={false}
-        style={{
-          background: 'rgba(12, 12, 12, 0.72)',
-          backdropFilter: 'blur(14px)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-        }}
-      >
-        <SiteHeader user={user} authLoading={authLoading} onLogout={handleLogout} />
-      </AppShell.Header>
+  const auth = { user, authLoading, onLogin: handleLogin, onLogout: handleLogout }
 
-      <AppShell.Main>
-        <Routes>
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* Кабінети персоналу — окремий застосунок без публічних розділів */}
+        <Route
+          path="/manager"
+          element={
+            <StaffLayout {...auth} role="manager">
+              <ManagerPage />
+            </StaffLayout>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <StaffLayout {...auth} role="superadmin">
+              <AdminPage />
+            </StaffLayout>
+          }
+        />
+
+        <Route element={<PublicLayout user={user} authLoading={authLoading} onLogout={handleLogout} />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/rooms" element={<RoomsSection standalone />} />
           <Route path="/rooms/:id" element={<RoomPage />} />
@@ -91,11 +126,9 @@ function Layout() {
           <Route path="/rules" element={<PlaceholderPage title="Правила бронювання" />} />
           <Route path="/contacts" element={<PlaceholderPage title="Контакти" />} />
           <Route path="*" element={<PlaceholderPage title="Сторінку не знайдено" text="Можливо, посилання застаріло або містить помилку." />} />
-        </Routes>
-
-        <SiteFooter />
-      </AppShell.Main>
-    </AppShell>
+        </Route>
+      </Routes>
+    </>
   )
 }
 

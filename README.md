@@ -47,6 +47,7 @@ Seed-скрипт наповнює `rooms` і `equipment`, ідемпотент�
 - `GET /equipment` (опційно `?room_id=`) — список апаратури
 - `GET /bookings/slots`, `POST /bookings`, `POST /bookings/{id}/submit|cancel`, `GET /bookings/me` — бронювання
 - `GET /bookings`, `POST /bookings/{id}/confirm|reject`, `/blocked-slots` — кабінет менеджера
+- `/admin/users`, `/admin/rooms`, `/admin/equipment` — адмінка, лише `superadmin` (роль ставиться в БД руками, див. [admin/README.md](backend/app/modules/admin/README.md))
 
 Деталі запитів/відповідей — [docs/api-contract.md](docs/api-contract.md).
 
@@ -57,6 +58,7 @@ Seed-скрипт наповнює `rooms` і `equipment`, ідемпотент�
   - `rooms/`     — каталог кімнат (Ольга)
   - `equipment/` — облік апаратури (Ольга)
   - `bookings/`  — движок бронювання: слоти, 5-хв hold, заявки, блокування
+  - `admin/`     — адмінка суперадміна: ролі, кімнати, апаратура
 - `docs/`     — документація, ER-діаграма
 - `frontend/` — фронтенд 
 

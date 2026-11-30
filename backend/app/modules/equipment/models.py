@@ -13,7 +13,7 @@ class EquipmentType(str, enum.Enum):
 class EquipmentStatus(str, enum.Enum):
     OK = "ok"
     REPAIR = "repair"
-    WRITTEN_OFF = "written_off"
+    # Списаної немає: списану апаратуру просто видаляють з бази
 
 
 class Equipment(Base):

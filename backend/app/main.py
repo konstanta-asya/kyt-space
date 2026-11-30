@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.modules.admin.router import router as admin_router
 from app.modules.auth.router import router as auth_router
 from app.modules.bookings.router import blocked_router
 from app.modules.bookings.router import router as bookings_router
@@ -31,3 +32,4 @@ app.include_router(rooms_router, prefix="/rooms", tags=["rooms"])
 app.include_router(equipment_router, prefix="/equipment", tags=["equipment"])
 app.include_router(bookings_router, prefix="/bookings", tags=["bookings"])
 app.include_router(blocked_router, prefix="/blocked-slots", tags=["blocked-slots"])
+app.include_router(admin_router, prefix="/admin", tags=["admin"])
