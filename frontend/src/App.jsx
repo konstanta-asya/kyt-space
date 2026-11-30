@@ -5,6 +5,7 @@ import { clearToken, getCurrentUser, getToken } from './api.js'
 import SiteFooter from './components/SiteFooter.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import HomePage, { RoomsSection } from './pages/HomePage.jsx'
+import MyBookingsPage from './pages/MyBookingsPage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
 import RoomPage from './pages/RoomPage.jsx'
@@ -86,6 +87,7 @@ function Layout() {
           <Route path="/login" element={<AuthPage onLogin={handleLogin} />} />
           <Route path="/register" element={<AuthPage onLogin={handleLogin} />} />
           <Route path="/schedule" element={<SchedulePage />} />
+          <Route path="/bookings" element={<MyBookingsPage />} />
           <Route path="/rules" element={<PlaceholderPage title="Правила бронювання" />} />
           <Route path="/contacts" element={<PlaceholderPage title="Контакти" />} />
           <Route path="*" element={<PlaceholderPage title="Сторінку не знайдено" text="Можливо, посилання застаріло або містить помилку." />} />

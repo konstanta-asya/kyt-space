@@ -16,7 +16,7 @@ import {
   UnstyledButton,
 } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { IconChevronDown, IconLogin2, IconLogout, IconUserPlus } from '@tabler/icons-react'
+import { IconCalendarEvent, IconChevronDown, IconLogin2, IconLogout, IconUserPlus } from '@tabler/icons-react'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.png'
 import { NAV_LINKS } from '../navigation.js'
@@ -57,6 +57,9 @@ function UserMenu({ user, onLogout }) {
           </Badge>
         </Menu.Label>
         <Menu.Divider />
+        <Menu.Item component={Link} to="/bookings" leftSection={<IconCalendarEvent size={16} />}>
+          Мої бронювання
+        </Menu.Item>
         <Menu.Item leftSection={<IconLogout size={16} />} color="kut.4" onClick={onLogout}>
           Вийти
         </Menu.Item>
@@ -170,6 +173,15 @@ export default function SiteHeader({ user, authLoading, onLogout }) {
                 </Text>
               </div>
             </Group>
+            <Button
+              component={Link}
+              to="/bookings"
+              variant="default"
+              leftSection={<IconCalendarEvent size={18} />}
+              onClick={close}
+            >
+              Мої бронювання
+            </Button>
             <Button
               variant="default"
               leftSection={<IconLogout size={18} />}

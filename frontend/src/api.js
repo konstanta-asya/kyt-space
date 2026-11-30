@@ -101,6 +101,10 @@ export function submitBooking(id, data) {
   return request('/bookings/' + id + '/submit', { method: 'POST', body: data })
 }
 
+export function getMyBookings(signal) {
+  return request('/bookings/me', { signal })
+}
+
 export function cancelBooking(id) {
   return request('/bookings/' + id + '/cancel', { method: 'POST' })
 }

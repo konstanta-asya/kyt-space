@@ -1,8 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Group, Modal, SegmentedControl, Stack, Text, Textarea, ThemeIcon } from '@mantine/core'
+import {
+  Alert,
+  Button,
+  Group,
+  Modal,
+  NumberInput,
+  SegmentedControl,
+  Stack,
+  Text,
+  Textarea,
+  ThemeIcon,
+} from '@mantine/core'
 import { IconCircleCheck, IconClock } from '@tabler/icons-react'
-import { cancelBooking, submitBooking } from '../api.js'
+import { Link } from 'react-router-dom'
+import { cancelBooking, getEquipment, submitBooking } from '../api.js'
 import { BOOKING_TYPES, bookingErrorMessage, formatTime } from '../schedule.js'
+import { useApi } from '../useApi.js'
 
 function useSecondsLeft(until) {
   const [now, setNow] = useState(() => Date.now())
@@ -20,6 +33,10 @@ export default function BookingModal({ booking, room, onClose }) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
   const [submitted, setSubmitted] = useState(false)
+  const [quantities, setQuantities] = useState({}) // equipment_id -> кількість
+  // Бронювати можна лише переносну справну апаратуру; стаціонарна вже є в кімнаті
+  const { data: equipment } = useApi(getEquipment, [])
+  const portable = (equipment || []).filter((item) => item.type === 'portable' && item.status === 'ok')
   const secondsLeft = useSecondsLeft(booking.hold_expires_at)
   const expired = secondsLeft === 0 && !submitted
 
@@ -27,10 +44,18 @@ export default function BookingModal({ booking, room, onClose }) {
     setSubmitting(true)
     setError(null)
     try {
-      await submitBooking(booking.id, { type, comment: comment.trim() || null })
+      const items = Object.entries(quantities)
+        .filter(([, quantity]) => quantity > 0)
+        .map(([id, quantity]) => ({ equipment_id: Number(id), quantity }))
+      await submitBooking(booking.id, { type, comment: comment.trim() || null, equipment: items })
       setSubmitted(true)
     } catch (err) {
-      setError(bookingErrorMessage(err))
+      // слот уже наш, тож 409 тут — найчастіше нестача апаратури на цей час
+      setError(
+        err.status === 409 && !expired
+          ? 'Обраної апаратури не вистачає на цей час — зменште кількість або приберіть її.'
+          : bookingErrorMessage(err),
+      )
     } finally {
       setSubmitting(false)
     }
@@ -63,11 +88,14 @@ export default function BookingModal({ booking, room, onClose }) {
             {room.name} · {when}
           </Text>
           <Text c="dimmed" fz="sm">
-            Менеджер перевірить заявку й напише вам у Telegram. Статус можна буде побачити в кабінеті.
+            Менеджер перевірить заявку й напише вам у Telegram. Статус — у «Моїх бронюваннях».
           </Text>
-          <Button fullWidth mt="sm" onClick={onClose}>
-            Готово
-          </Button>
+          <Group grow w="100%" mt="sm">
+            <Button variant="default" component={Link} to="/bookings">
+              Мої бронювання
+            </Button>
+            <Button onClick={onClose}>Готово</Button>
+          </Group>
         </Stack>
       ) : (
         <Stack gap="md">
@@ -99,6 +127,34 @@ export default function BookingModal({ booking, room, onClose }) {
             autosize
             minRows={2}
           />
+
+          {portable.length > 0 && (
+            <Stack gap={6}>
+              <Text fz="sm" fw={500}>
+                Переносна апаратура
+              </Text>
+              {portable.map((item) => (
+                <Group key={item.id} justify="space-between" wrap="nowrap">
+                  <Text fz="sm">
+                    {item.name}{' '}
+                    <Text span c="dimmed" fz="xs">
+                      (до {item.total_quantity})
+                    </Text>
+                  </Text>
+                  <NumberInput
+                    aria-label={item.name + ', кількість'}
+                    w={90}
+                    min={0}
+                    max={item.total_quantity}
+                    clampBehavior="strict"
+                    allowDecimal={false}
+                    value={quantities[item.id] || 0}
+                    onChange={(value) => setQuantities((current) => ({ ...current, [item.id]: Number(value) || 0 }))}
+                  />
+                </Group>
+              ))}
+            </Stack>
+          )}
 
           {error && (
             <Text c="red.4" fz="sm">
