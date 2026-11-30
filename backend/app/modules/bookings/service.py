@@ -98,7 +98,9 @@ def _get_room(db: Session, room_id: int) -> Room:
 
 
 def _get_own_booking(db: Session, user: User, booking_id: int) -> Booking:
-    booking = db.get(Booking, booking_id)
+    # FOR UPDATE: інакше hold_slot іншого користувача може видалити прострочений hold
+    # між нашою перевіркою й UPDATE — і замість 404/409 буде 500 (StaleDataError)
+    booking = db.get(Booking, booking_id, with_for_update=True)
     if booking is None or booking.user_id != user.id:  # чуже бронювання = 404, не світимо, що воно існує
         raise BookingNotFound("Booking not found")
     return booking

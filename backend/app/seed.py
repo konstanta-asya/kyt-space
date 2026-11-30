@@ -9,7 +9,7 @@ from datetime import time
 from pathlib import Path
 
 from app.core.db import SessionLocal
-from app.modules.equipment.models import Equipment
+from app.modules.equipment.models import Equipment, EquipmentStatus
 from app.modules.rooms.models import Room
 
 ROOMS = [
@@ -81,6 +81,7 @@ def seed_rooms(db) -> None:
 
 def seed_equipment(db) -> None:
     rooms = {room.name: room.id for room in db.query(Room)}
+    seeded = set()
     for data in EQUIPMENT:
         room_id = rooms.get(data["room"]) if data["room"] else None
         # ключ — назва + кімната + статус: та сама позиція буває і справна, і в ремонті
@@ -95,6 +96,13 @@ def seed_equipment(db) -> None:
         item.category = data["category"]
         item.type = data["type"]
         item.total_quantity = data["total_quantity"]
+        seeded.add(item)
+
+    # Чого немає в інвентаризації (старі тестові позиції, рядок зі старим статусом) — списуємо.
+    # Не видаляємо: на апаратуру можуть посилатися бронювання.
+    for item in db.query(Equipment):
+        if item not in seeded:
+            item.status = EquipmentStatus.WRITTEN_OFF.value
 
 
 def main() -> None:
