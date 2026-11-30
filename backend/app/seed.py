@@ -2,6 +2,11 @@
 
 Запуск: docker compose exec backend python -m app.seed
 Скрипт ідемпотентний — повторний запуск не створює дублів.
+
+Тестові користувачі (пароль у всіх — password123):
+    client@example.com    — клієнт
+    kutivets@example.com  — кутівець
+    admin@example.com     — адміністратор
 """
 
 import json
@@ -9,8 +14,18 @@ from datetime import time
 from pathlib import Path
 
 from app.core.db import SessionLocal
+from app.modules.auth.models import Role, User
+from app.modules.auth.service import get_user_by_email, hash_password
 from app.modules.equipment.models import Equipment, EquipmentStatus
 from app.modules.rooms.models import Room
+
+TEST_PASSWORD = "password123"
+
+USERS = [
+    dict(full_name="Тестовий Клієнт", email="client@example.com", role=Role.CLIENT, phone="+380501234567"),
+    dict(full_name="Тестова Кутівчиня", email="kutivets@example.com", role=Role.KUTIVETS, phone=None),
+    dict(full_name="Тестовий Адмін", email="admin@example.com", role=Role.ADMIN, phone=None),
+]
 
 ROOMS = [
     dict(
@@ -105,12 +120,31 @@ def seed_equipment(db) -> None:
             item.status = EquipmentStatus.WRITTEN_OFF.value
 
 
+def seed_users(db) -> None:
+    missing = [data for data in USERS if not get_user_by_email(db, data["email"])]
+    if not missing:
+        return
+    # bcrypt повільний, тож хешуємо спільний пароль один раз
+    password_hash = hash_password(TEST_PASSWORD)
+    for data in missing:
+        db.add(
+            User(
+                full_name=data["full_name"],
+                email=data["email"],
+                password_hash=password_hash,
+                role=data["role"].value,
+                phone=data["phone"],
+            )
+        )
+
+
 def main() -> None:
     db = SessionLocal()
     try:
         seed_rooms(db)
         db.flush()
         seed_equipment(db)
+        seed_users(db)
         db.commit()
     finally:
         db.close()
