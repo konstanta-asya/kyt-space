@@ -182,6 +182,7 @@ def hold_slot(db: Session, user: User, room_id: int, start: datetime, end: datet
         room_id=room_id,
         start_time=start,
         end_time=end,
+        type=room.booking_types[0],
         status=BookingStatus.HOLDING.value,
         hold_expires_at=at + HOLD_TTL,
     )
@@ -232,7 +233,10 @@ def submit_booking(db: Session, user: User, booking_id: int, data: SubmitRequest
                 raise EquipmentUnavailable(f"{eq.name}: only {max(free, 0)} available for this time")
 
     booking.equipment = [BookingEquipment(equipment_id=i, quantity=q) for i, q in requested.items()]
-    booking.type = data.type.value
+    if data.type is not None:
+        if data.type.value not in db.get(Room, booking.room_id).booking_types:
+            raise InvalidSlot(f"Booking type {data.type.value} is not allowed in this room")
+        booking.type = data.type.value
     booking.comment = data.comment
     booking.status = BookingStatus.PENDING.value
     booking.hold_expires_at = None

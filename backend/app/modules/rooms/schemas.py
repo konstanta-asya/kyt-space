@@ -15,3 +15,4 @@ class RoomResponse(BaseModel):
     is_members_only: bool
     open_from: time
     open_to: time
+    booking_types: list[str]
