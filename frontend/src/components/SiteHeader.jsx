@@ -16,18 +16,25 @@ import {
   UnstyledButton,
 } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { IconCalendarEvent, IconChevronDown, IconLogin2, IconLogout, IconUserPlus } from '@tabler/icons-react'
+import {
+  IconCalendarEvent,
+  IconChevronDown,
+  IconInbox,
+  IconLogin2,
+  IconLogout,
+  IconSettings,
+  IconUserPlus,
+} from '@tabler/icons-react'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/logo.png'
 import { NAV_LINKS } from '../navigation.js'
+import { hasRole, ROLE_LABELS } from '../roles.js'
 
-const ROLE_LABELS = {
-  client: 'Клієнт',
-  kutivets: 'Кутівець',
-  admin: 'Адміністратор',
-  manager: 'Менеджер',
-  superadmin: 'Суперадмін',
-}
+// Кабінети за роллю — у меню користувача й мобільному меню
+const CABINETS = [
+  { to: '/manager', label: 'Кабінет менеджера', role: 'manager', icon: IconInbox },
+  { to: '/admin', label: 'Адмінка', role: 'superadmin', icon: IconSettings },
+]
 
 function UserMenu({ user, onLogout }) {
   return (
@@ -60,6 +67,11 @@ function UserMenu({ user, onLogout }) {
         <Menu.Item component={Link} to="/bookings" leftSection={<IconCalendarEvent size={16} />}>
           Мої бронювання
         </Menu.Item>
+        {CABINETS.filter((item) => hasRole(user, item.role)).map((item) => (
+          <Menu.Item key={item.to} component={Link} to={item.to} leftSection={<item.icon size={16} />}>
+            {item.label}
+          </Menu.Item>
+        ))}
         <Menu.Item leftSection={<IconLogout size={16} />} color="kut.4" onClick={onLogout}>
           Вийти
         </Menu.Item>
@@ -182,6 +194,18 @@ export default function SiteHeader({ user, authLoading, onLogout }) {
             >
               Мої бронювання
             </Button>
+            {CABINETS.filter((item) => hasRole(user, item.role)).map((item) => (
+              <Button
+                key={item.to}
+                component={Link}
+                to={item.to}
+                variant="default"
+                leftSection={<item.icon size={18} />}
+                onClick={close}
+              >
+                {item.label}
+              </Button>
+            ))}
             <Button
               variant="default"
               leftSection={<IconLogout size={18} />}

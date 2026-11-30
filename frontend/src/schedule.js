@@ -65,3 +65,22 @@ export function bookingErrorMessage(error) {
   }
   return messages[error.status] || error.message
 }
+
+export const BOOKING_STATUSES = {
+  holding: { label: 'Оформлюється', color: 'gray' },
+  pending: { label: 'Очікує підтвердження', color: 'yellow' },
+  confirmed: { label: 'Підтверджено', color: 'teal' },
+  cancelled: { label: 'Скасовано', color: 'gray' },
+  rejected: { label: 'Відхилено', color: 'red' },
+}
+
+export function formatDay(iso) {
+  return capitalize(
+    new Date(iso).toLocaleDateString('uk-UA', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'Europe/Kyiv',
+    }),
+  )
+}

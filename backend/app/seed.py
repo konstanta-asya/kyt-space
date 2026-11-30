@@ -7,6 +7,8 @@
     client@example.com    — клієнт
     kutivets@example.com  — кутівець
     admin@example.com     — адміністратор
+    manager@example.com   — менеджер
+    superadmin@example.com — суперадмін (лише для локальної розробки; на проді роль ставиться в БД руками)
 """
 
 import json
@@ -25,6 +27,8 @@ USERS = [
     dict(full_name="Тестовий Клієнт", email="client@example.com", role=Role.CLIENT, phone="+380501234567"),
     dict(full_name="Тестова Кутівчиня", email="kutivets@example.com", role=Role.KUTIVETS, phone=None),
     dict(full_name="Тестовий Адмін", email="admin@example.com", role=Role.ADMIN, phone=None),
+    dict(full_name="Тестова Менеджерка", email="manager@example.com", role=Role.MANAGER, phone=None),
+    dict(full_name="Тестовий Суперадмін", email="superadmin@example.com", role=Role.SUPERADMIN, phone=None),
 ]
 
 ROOMS = [
